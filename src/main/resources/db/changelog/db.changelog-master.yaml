@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-initial-setup
+      author: expense-tracker
+      comment: Initial database migration setup
+      changes:
+        - sql:
+            sql: SELECT 1 FROM DUAL
+
+  - include:
+      file: changes/002-create-expenses-table.yaml
+      relativeToChangelogFile: true

@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: expense-tracker
+
+  datasource:
+    url: ${DB_URL:jdbc:oracle:thin:@//localhost:1521/xepdb1}
+    username: ${DB_USERNAME:EXPENSEDB}
+    password: ${DB_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: false
+        open-in-view: false
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  logging:
+    level:
+      root: INFO
+      com.expensetracker: DEBUG
+      org.hibernate.SQL: DEBUG
+      org.hibernate.orm.jdbc.bind: TRACE
